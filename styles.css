@@ -49,7 +49,14 @@ main > section { position: relative; scroll-snap-align: start; scroll-snap-stop:
 .hero-photo, .hero-shade, .countdown-image, .countdown-overlay, .venue-photo { position: absolute; inset: 0; }
 .hero-photo { background: url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=88") center 48% / cover; animation: hero-arrive 1.5s ease both; }
 .hero-shade { background: linear-gradient(90deg, rgb(9 26 21 / 75%), rgb(9 26 21 / 48%) 48%, rgb(9 26 21 / 25%)), linear-gradient(0deg, rgb(9 26 21 / 48%), transparent 31%, rgb(9 26 21 / 23%)); }
-.hero-content { position: relative; z-index: 1; width: min(900px, 90%); padding-top: 30px; text-align: center; animation: content-arrive 1.1s .25s both; }
+.hero-content { position: relative; z-index: 1; width: min(900px, 90%); padding-top: 30px; text-align: center; }
+.hero-content > * { opacity: 0; animation: hero-text-arrive 1.25s cubic-bezier(.22,.61,.36,1) both; }
+.hero-content > :nth-child(1) { animation-delay: .35s; }
+.hero-content > :nth-child(2) { animation-delay: .65s; }
+.hero-content > :nth-child(3) { animation-delay: .95s; }
+.hero-content > :nth-child(4) { animation-delay: 1.25s; }
+.hero-content > :nth-child(5) { animation-delay: 1.55s; }
+.hero-content > :nth-child(6) { animation-delay: 1.85s; }
 .eyebrow { margin: 0; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .23em; line-height: 1.8; text-transform: uppercase; }
 .hero-eyebrow { display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--gold-light); font-size: 12px; letter-spacing: .14em; }
 .star { color: var(--gold); font-size: 14px; }
@@ -158,6 +165,7 @@ main > section { position: relative; scroll-snap-align: start; scroll-snap-stop:
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @keyframes hero-arrive { from { transform: scale(1.05); opacity: .7; } to { transform: scale(1); opacity: 1; } }
 @keyframes content-arrive { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes hero-text-arrive { from { transform: translateY(22px); filter: blur(3px); opacity: 0; } to { transform: translateY(0); filter: blur(0); opacity: 1; } }
 @keyframes sound-wave { from { transform: scale(.85); opacity: .7; } to { transform: scale(1.15); opacity: 1; } }
 
 @media (min-width: 1400px) {
@@ -225,4 +233,5 @@ main > section { position: relative; scroll-snap-align: start; scroll-snap-stop:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .hero-content > * { opacity: 1; transform: none; filter: none; }
 }

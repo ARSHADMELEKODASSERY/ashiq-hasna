@@ -21,7 +21,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
-const weddingDate = new Date("2027-04-18T17:00:00+05:30").getTime();
+const weddingDate = new Date("2026-12-28T17:00:00+05:30").getTime();
 const countdownFields = {
   days: document.querySelector("#days"),
   hours: document.querySelector("#hours"),
@@ -33,7 +33,7 @@ function updateCountdown() {
   const remaining = weddingDate - Date.now();
   if (remaining <= 0) {
     Object.values(countdownFields).forEach((field) => { field.textContent = "00"; });
-    document.querySelector(".countdown-date").textContent = "TODAY IS THE DAY — 18 . 04 . 2027";
+    document.querySelector(".countdown-date").textContent = "TODAY IS THE DAY — 28 . 12 . 2026";
     return;
   }
 

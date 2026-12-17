@@ -65,10 +65,48 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
+function addPetals(section) {
+  if (section.querySelector(".petal-layer")) return;
+  const layer = document.createElement("div");
+  layer.className = "petal-layer";
+  layer.setAttribute("aria-hidden", "true");
+
+  for (let index = 0; index < 14; index += 1) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.left = `${5 + Math.random() * 90}%`;
+    petal.style.setProperty("--petal-duration", `${4.5 + Math.random() * 3.5}s`);
+    petal.style.setProperty("--petal-delay", `${Math.random() * 1.2}s`);
+    petal.style.setProperty("--petal-drift", `${-70 + Math.random() * 140}px`);
+    layer.appendChild(petal);
+  }
+
+  section.appendChild(layer);
+  window.setTimeout(() => layer.remove(), 9000);
+}
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) addPetals(entry.target);
+  });
+}, { threshold: 0.55 });
+
+document.querySelectorAll("main > section").forEach((section) => sectionObserver.observe(section));
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
 const soundToggle = document.querySelector(".sound-toggle");
 let audioContext;
 let musicTimer;
 let noteIndex = 0;
+let soundRequested = true;
 const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
 
 function playAmbientNote() {
@@ -88,7 +126,7 @@ function playAmbientNote() {
   noteIndex += 1;
 }
 
-soundToggle.addEventListener("click", async () => {
+async function startSound() {
   if (!audioContext) {
     const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextConstructor) {
@@ -99,19 +137,37 @@ soundToggle.addEventListener("click", async () => {
   }
 
   if (audioContext.state === "suspended") await audioContext.resume();
-  const isPlaying = soundToggle.getAttribute("aria-pressed") === "true";
-  if (isPlaying) {
-    window.clearInterval(musicTimer);
-    await audioContext.suspend();
-    soundToggle.setAttribute("aria-pressed", "false");
-    soundToggle.setAttribute("aria-label", "Play ambient wedding music");
-    soundToggle.querySelector(".sound-label").textContent = "Sound off";
-  } else {
+  if (!musicTimer) {
     playAmbientNote();
     musicTimer = window.setInterval(playAmbientNote, 850);
     soundToggle.setAttribute("aria-pressed", "true");
     soundToggle.setAttribute("aria-label", "Pause ambient wedding music");
     soundToggle.querySelector(".sound-label").textContent = "Sound on";
   }
+}
+
+async function stopSound() {
+  window.clearInterval(musicTimer);
+  musicTimer = undefined;
+  if (audioContext && audioContext.state === "running") await audioContext.suspend();
+  soundToggle.setAttribute("aria-pressed", "false");
+  soundToggle.setAttribute("aria-label", "Play ambient wedding music");
+  soundToggle.querySelector(".sound-label").textContent = "Sound off";
+}
+
+soundToggle.addEventListener("click", async () => {
+  soundRequested = soundToggle.getAttribute("aria-pressed") !== "true";
+  if (soundRequested) await startSound();
+  else await stopSound();
 });
+
+function unlockRequestedSound() {
+  if (soundRequested) startSound();
+  window.removeEventListener("pointerdown", unlockRequestedSound);
+  window.removeEventListener("keydown", unlockRequestedSound);
+}
+
+window.addEventListener("pointerdown", unlockRequestedSound, { once: true });
+window.addEventListener("keydown", unlockRequestedSound, { once: true });
+startSound();
 

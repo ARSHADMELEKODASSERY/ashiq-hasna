@@ -115,17 +115,3 @@ soundToggle.addEventListener("click", async () => {
   }
 });
 
-document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const formData = new FormData(form);
-  const response = [
-    `RSVP — ${formData.get("attendance")}`,
-    `Name: ${formData.get("name")}`,
-    `Email: ${formData.get("email")}`,
-    `Guests: ${formData.get("guests")}`,
-  ].join("\n");
-  const message = document.querySelector("#form-message");
-  message.textContent = "Your email app will open with your RSVP ready to send.";
-  window.location.href = `mailto:amina.and.zayd@example.com?subject=${encodeURIComponent("Wedding RSVP")}&body=${encodeURIComponent(response)}`;
-});

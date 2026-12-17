@@ -124,18 +124,13 @@ button, input, select { font: inherit; }
 .button-dark:hover { background: #ecd9ad; }
 .button span { font-size: 15px; }
 
-.rsvp { display: grid; max-width: 1150px; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 10vw, 130px); margin: 0 auto; }
-.rsvp-copy { position: relative; padding-top: 8px; }
+.rsvp { position: relative; display: grid; min-height: 520px; place-items: center; overflow: hidden; background: var(--forest) url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2200&q=85") center / cover; text-align: center; }
+.rsvp::before { position: absolute; inset: 0; background: rgb(12 33 28 / 68%); content: ""; }
+.rsvp-copy { position: relative; z-index: 1; max-width: 650px; color: #fff; }
 .rsvp-copy h2 { margin-top: 18px; font-size: clamp(42px, 5vw, 58px); }
-.rsvp-copy > p:not(.eyebrow) { max-width: 330px; margin-top: 22px; color: var(--muted); font-size: 13px; line-height: 1.9; }
-.rsvp-flower { display: block; margin-top: 45px; color: var(--gold); font-size: 27px; }
-.rsvp-form { display: flex; flex-direction: column; }
-.rsvp-form label { margin: 0 0 9px; color: var(--forest); font-size: 10px; font-weight: 600; letter-spacing: .04em; }
-.rsvp-form input, .rsvp-form select { width: 100%; height: 45px; margin: 0 0 22px; padding: 0 12px; border: 1px solid #dcd7ca; border-radius: 0; outline: none; background: #fbf9f4; color: var(--ink); font-size: 12px; }
-.rsvp-form input:focus, .rsvp-form select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgb(196 165 107 / 18%); }
-.rsvp-form input::placeholder { color: #a7a49b; }
-.rsvp-form .button { align-self: flex-start; margin-top: 3px; }
-.form-message { min-height: 18px; margin: 12px 0 0; color: var(--forest-soft); font-size: 11px; line-height: 1.6; }
+.rsvp-copy h2 em { color: var(--gold-light); }
+.rsvp-copy > p:not(.eyebrow) { max-width: 530px; margin: 22px auto 0; color: rgb(255 255 255 / 82%); font-size: 13px; line-height: 1.9; }
+.rsvp-copy .invitation-date { color: var(--gold-light) !important; font-size: 10px !important; letter-spacing: .16em; }
 
 .closing { display: flex; min-height: 330px; align-items: center; flex-direction: column; justify-content: center; padding: 60px 20px; background: var(--forest); color: #fff; text-align: center; }
 .closing-ornament { margin-bottom: 16px; color: var(--gold); font-size: 20px; }
@@ -200,8 +195,7 @@ button, input, select { font: inherit; }
   .venue-section { grid-template-columns: 1fr; }
   .venue-photo { min-height: 340px; }
   .venue-panel { padding: 68px 8%; }
-  .rsvp { grid-template-columns: 1fr; gap: 32px; }
-  .rsvp-flower { display: none; }
+  .rsvp { min-height: 480px; }
   .site-footer { min-height: 74px; padding-right: 6%; padding-left: 6%; }
   .site-footer p { max-width: 145px; font-size: 9px; line-height: 1.5; text-align: center; }
   .back-to-top { font-size: 8px; }

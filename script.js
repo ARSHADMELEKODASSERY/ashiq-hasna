@@ -103,53 +103,26 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 });
 
 const soundToggle = document.querySelector(".sound-toggle");
-let audioContext;
-let musicTimer;
-let noteIndex = 0;
 let soundRequested = true;
-const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
-
-function playAmbientNote() {
-  if (!audioContext || audioContext.state !== "running") return;
-  const now = audioContext.currentTime;
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  oscillator.type = "sine";
-  oscillator.frequency.value = notes[noteIndex % notes.length];
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.025, now + 0.12);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.start(now);
-  oscillator.stop(now + 2.2);
-  noteIndex += 1;
-}
+const backgroundMusic = new Audio("audio/atlasaudio-wedding-ceremony-632766.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.preload = "auto";
+backgroundMusic.volume = 0.35;
 
 async function startSound() {
-  if (!audioContext) {
-    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextConstructor) {
-      soundToggle.querySelector(".sound-label").textContent = "Audio unavailable";
-      return;
-    }
-    audioContext = new AudioContextConstructor();
-  }
-
-  if (audioContext.state === "suspended") await audioContext.resume();
-  if (!musicTimer) {
-    playAmbientNote();
-    musicTimer = window.setInterval(playAmbientNote, 850);
+  if (!soundRequested) return;
+  try {
+    await backgroundMusic.play();
     soundToggle.setAttribute("aria-pressed", "true");
-    soundToggle.setAttribute("aria-label", "Pause ambient wedding music");
+    soundToggle.setAttribute("aria-label", "Mute ambient wedding music");
     soundToggle.querySelector(".sound-label").textContent = "Sound on";
+  } catch {
+    // Browsers may block playback until the first user interaction.
   }
 }
 
-async function stopSound() {
-  window.clearInterval(musicTimer);
-  musicTimer = undefined;
-  if (audioContext && audioContext.state === "running") await audioContext.suspend();
+function stopSound() {
+  backgroundMusic.pause();
   soundToggle.setAttribute("aria-pressed", "false");
   soundToggle.setAttribute("aria-label", "Play ambient wedding music");
   soundToggle.querySelector(".sound-label").textContent = "Sound off";
@@ -169,5 +142,5 @@ function unlockRequestedSound() {
 
 window.addEventListener("pointerdown", unlockRequestedSound, { once: true });
 window.addEventListener("keydown", unlockRequestedSound, { once: true });
-startSound();
+void startSound();
 
